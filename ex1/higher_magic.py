@@ -1,4 +1,4 @@
-from typing import Callable, Any, List, Tuple
+from typing import Callable, List, Tuple
 
 
 def spell_combiner(spell1: Callable, spell2: Callable) -> Callable:
@@ -35,9 +35,6 @@ def main():
 
     def fireball(target, power) -> str:
         return f"Fireball hits {target} for {power} Damage"
-
-    def thunderbolt(target, power) -> str:
-        return f"Thunderbolt hits {target} for {power} Damage"
 
     def thunderbolt(target, power) -> str:
         return f"Thunderbolt hits {target} for {power} Damage"

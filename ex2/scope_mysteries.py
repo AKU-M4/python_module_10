@@ -1,4 +1,4 @@
-from typing import Callable, Any, List, Dict
+from typing import Callable, Any, Dict
 
 
 def mage_counter() -> Callable:
@@ -32,11 +32,12 @@ def memory_vault() -> dict[str, Callable]:
 
     def store(key: str, value: Any) -> None:
         private_memory[key] = value
-    
+
     def recall(key: str) -> Any:
         return private_memory.get(key, "Memory now found")
-    
+
     return {"store": store, "recall": recall}
+
 
 def main() -> None:
     # Test Mage Counter
@@ -64,9 +65,10 @@ def main() -> None:
     print("\nTesting memory vault...")
     vault = memory_vault()
     vault["store"]("secret", 42)
-    print(f"Store 'secret' = 42")
+    print("Store 'secret' = 42")
     print(f"Recall 'secret': {vault['recall']('secret')}")
     print(f"Recall 'unknown': {vault['recall']('unknown')}")
+
 
 if __name__ == "__main__":
     main()

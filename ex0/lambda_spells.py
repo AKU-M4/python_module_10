@@ -1,11 +1,14 @@
 def artifact_sorter(artifact: list[dict]) -> list[dict]:
     return sorted(artifact, key=lambda x: x['power'], reverse=True)
 
+
 def power_filter(mages: list[dict], min_power: int) -> list[dict]:
     return list(filter(lambda x: x['power'] >= min_power, mages))
 
+
 def spell_transformer(spells: list[str]) -> list[str]:
     return list(map(lambda s: f"* {s} *", spells))
+
 
 def mage_stats(mages: list[dict]) -> dict:
     if not mages:
@@ -17,7 +20,7 @@ def mage_stats(mages: list[dict]) -> dict:
             "min_power": min(power),
             "avg_power": round(sum(power) / len(power), 2)
         }
-    
+
 
 if __name__ == "__main__":
     artifacts = [
